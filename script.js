@@ -1,3 +1,7 @@
+/*
+ * Archivo JavaScript principal del proyecto.
+ * Contiene el array de videojuegos y la funcionalidad de la sección Llista.
+ */
 // SELECCION DE ELEMENTOS DEL DOM
 // Guardamos en constantes los botones del menu superior
 const bontonLista = document.getElementById('botonLlista');
@@ -6,7 +10,6 @@ const bontonGestiona = document.getElementById('botonGestiona');
 // Guardamos los contenedores (secciones "div") que vamos a mostrar u ocultar
 const seccioLlista = document.getElementById('seccioLlista');
 const seccioGestiona = document.getElementById('seccioGestiona');
-
 
 // GESTIÓN DE EVENTOS (CLICS EN EL MENÚ)
 // Evento para cuando el usuario hace clic en el botón "Llista"
@@ -42,10 +45,8 @@ tipusVideojocs.forEach(function(tipus) {
 
 // 3. Añadimos el select ya completo dentro de nuestra sección de la lista en el HTML
 seccioLlista.appendChild(select);
-
 // array d’objectes
 // Lista de videojuegos disponibles en la tienda.
-
 const videojocs = [
   { id: 1, tipus: "acció", nom: "GTA VI", consola: ["Play5", "XBOX Series X"], preu: 79.99, disponible: true, companyia: "Rockstar Games" },
   { id: 2, tipus: "aventura", nom: "The Legend of Zelda: Tears of the Kingdom", consola: ["Nintendo Switch", "Nintendo Switch2"], preu: 69.99, disponible: true, companyia: "Nintendo" },
@@ -53,12 +54,12 @@ const videojocs = [
   { id: 4, tipus: "estratègia", nom: "Civilization VI", consola: ["Nintendo Switch", "Play4"], preu: 39.99, disponible: false, companyia: "2K" },
   { id: 5, tipus: "simulació", nom: "Fifa 26", consola: ["Play5", "XBOX Series X", "XBOX Series S", "Nintendo Switch"], preu: 69.99, disponible: true, companyia: "EA Sports" }
 ];
+// Hacemos visible el mismo array para que gestiona.js pueda modificarlo.
+window.videojocs = videojocs;
 
 // Creamos el párrafo para avisos y la tabla para mostrar los resultados
 const p = document.createElement("p");
 const tabla = document.createElement("table");
-
-
 // Añadimos ambos elementos dentro de la sección de lista en el HTML
 seccioLlista.appendChild(p);
 seccioLlista.appendChild(tabla);
@@ -68,7 +69,6 @@ function pintarTaula(llistaJocs) {
     // Limpiamos mensajes y filas de búsquedas anteriores
     p.textContent = "";
     tabla.innerHTML = "";
-
     // 1. Creamos la fila de cabeceras (th) con los nombres de las columnas
     const filaCapcalera = document.createElement("tr");
     const columnes = ["ID", "Tipus", "Nom", "Consola", "Preu", "Disponible", "Companyia"];
@@ -79,11 +79,9 @@ function pintarTaula(llistaJocs) {
         filaCapcalera.appendChild(th);
     });
     tabla.appendChild(filaCapcalera);
-
     // 2. Recorremos los videojuegos y creamos una fila (tr) por cada uno
     llistaJocs.forEach(function(joc) {
         const tr = document.createElement("tr");
-
         // Preparamos los valores de cada columna para este videojuego
         const valors = [
             joc.id,
@@ -94,19 +92,16 @@ function pintarTaula(llistaJocs) {
             joc.disponible ? "Sí" : "No",     // Convertimos true/false en "Sí" o "No"
             joc.companyia
         ];
-
         // Creamos una celda (td) por cada valor y la metemos en la fila (tr)
         valors.forEach(function(valor) {
             const td = document.createElement("td");
             td.textContent = valor;
             tr.appendChild(td);
         });
-
         // PISTA 1: Añadimos la fila completa a la tabla
         tabla.appendChild(tr);
     });
 }
-
 // Escuchamos cuando cambia la opción seleccionada en el desplegable <select>
 select.addEventListener("change", function() {
     // 1. Guardamos el tipo elegido por el usuario
